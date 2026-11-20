@@ -6,7 +6,7 @@ import socket
 import sys
 import os
 
-PREFERRED_PORTS = [8080, 5500, 3000, 8001, 8081, 8000]
+PREFERRED_PORTS = [8000, 8080, 5500, 3000, 8001, 8081]
 
 class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -40,8 +40,8 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
     port = find_available_port(PREFERRED_PORTS)
-    url_test = f"http://127.0.0.1:{port}/test.html"
-    url_prod = f"http://127.0.0.1:{port}/index.html"
+    url_test = f"http://localhost:{port}/test.html"
+    url_prod = f"http://localhost:{port}/index.html"
 
     print("=" * 64)
     print("  🌐 LOCAL PORTFOLIO PREVIEW SERVER")
@@ -49,12 +49,13 @@ def main():
     print(f"  👉 Test Page:       {url_test}")
     print(f"  👉 Production View: {url_prod}")
     print("-" * 64)
-    print("  Opening browser automatically...")
+    print("  Server is active! Opening browser automatically...")
+    print("  ⚠️ Keep this window OPEN while testing!")
     print("  Press Ctrl + C in this window to stop the server.")
     print("=" * 64)
 
     # Open browser in a separate thread
-    threading.Timer(1.0, open_browser, args=[url_test]).start()
+    threading.Timer(0.8, open_browser, args=[url_test]).start()
 
     socketserver.TCPServer.allow_reuse_address = True
     try:

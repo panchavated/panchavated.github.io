@@ -14,3 +14,11 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.log
+
+__pycache__/
+*.py[cod]
+
+# Root loose asset duplicates (canonical files are in assets/)
+/CV.pdf
+/Image1.jpg
+

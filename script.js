@@ -1,6 +1,6 @@
 /**
- * Modern Developer Portfolio - Interactive Scripts
- * Handles: Theme toggle, typing animations, project filters, mobile nav, contact form, toasts
+ * Modern Portfolio - Interactive Scripts
+ * Handles: Theme toggle, typing animations, mobile nav, scroll spy, contact form, toasts, copy email
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -47,10 +47,10 @@ function initTypingAnimation() {
   if (!typingEl) return;
 
   const roles = [
-    'modern web applications.',
-    'scalable backend systems.',
-    'responsive UI/UX designs.',
-    'intelligent developer tools.'
+    'Business Analysis & Strategy.',
+    'Data Analytics & KPI Dashboards.',
+    'Digitalization & Innovation.',
+    'Operational Reporting Solutions.'
   ];
 
   let roleIndex = 0;
@@ -118,7 +118,7 @@ function initMobileNav() {
 }
 
 /* -------------------------------------------------------------
- * 4. PROJECT CATEGORY FILTERS
+ * 4. PROJECT CATEGORY FILTERS (Safe Fallback)
  * ------------------------------------------------------------- */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
@@ -199,15 +199,14 @@ function initContactForm() {
     const subject = document.getElementById('subject').value;
     const message = document.getElementById('message').value;
 
-    // Direct mailto fallback or Formspree integration
-    const mailtoUrl = `mailto:your.email@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+    const mailtoUrl = `mailto:panchavated@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
     window.location.href = mailtoUrl;
 
     feedback.textContent = `Thank you, ${name}! Your email client has been opened.`;
     feedback.className = 'form-feedback success';
     form.reset();
 
-    showToast('Message ready to send!');
+    showToast('Email client opened!');
   });
 }
 
