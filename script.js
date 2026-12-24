@@ -50,7 +50,7 @@ function initTypingAnimation() {
     'Business Analysis & Strategy.',
     'Data Analytics & KPI Dashboards.',
     'Digitalization & Innovation.',
-    'Operational Reporting Solutions.'
+    'AI-Assisted Workflow Automation.'
   ];
 
   let roleIndex = 0;
