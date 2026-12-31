@@ -199,7 +199,7 @@ function initContactForm() {
     const subject = document.getElementById('subject').value;
     const message = document.getElementById('message').value;
 
-    const mailtoUrl = `mailto:panchavated@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+    const mailtoUrl = `mailto:contact@devanandpanchavate.live?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
     window.location.href = mailtoUrl;
 
     feedback.textContent = `Thank you, ${name}! Your email client has been opened.`;
